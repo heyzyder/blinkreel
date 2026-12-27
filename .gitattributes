@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.cmd eol=crlf
+*.node binary
+*.cubin binary
+*.woff2 binary
+*.flac binary
+*.png binary
+*.webp binary

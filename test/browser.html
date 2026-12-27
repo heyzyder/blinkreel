@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>film in a browser</title><style>html,body{margin:0;background:#111}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+// the same film.js in a real browser:  ?film=/examples/promo/film.js   (add &play=1 to watch it)
+const q = new URLSearchParams(location.search), at = new URL(q.get("film"), location.href), film = (await import(at.href)).default, c = document.getElementById("c"), W = c.width = film.width, H = c.height = film.height, fps = film.fps, frames = film.frames ?? Math.round(film.duration * fps), images = {};
+for (const f of film.fonts ?? []) { const x = new FontFace(f.family, `url(${new URL(f.file, at)})`, { weight: String(f.weight ?? 400), style: f.style ?? "normal" }); document.fonts.add(await x.load()); }
+for (const [k, v] of Object.entries(film.images ?? {})) { const i = images[k] = new Image(); i.src = new URL(v, at); await i.decode(); }
+const info = { width: W, height: H, fps, frames }; if (film.setup) await film.setup({ ...info, images }); const x = c.getContext("2d");
+window.info = info; window.show = async (f) => { x.reset(); await film.draw(x, f / fps, { ...info, frame: f, images }); }; await show(0); window.ready = true;
+if (q.get("play")) { c.style.height = "100vh"; const t0 = performance.now(); (function go() { show(Math.floor((performance.now() - t0) / 1000 * fps) % frames); requestAnimationFrame(go); })(); }
+</script>

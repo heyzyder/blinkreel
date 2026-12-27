@@ -1,0 +1,13 @@
+node_modules/
+cache/
+tmp/
+train.tmp/
+_lifecycle.json
+*.mp4
+*.part
+*.raw
+native/*.obj
+native/*.lib
+native/*.exp
+native/*.pgd
+out/

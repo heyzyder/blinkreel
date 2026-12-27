@@ -1,0 +1,31 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+ColumnLimit: 160
+IndentWidth: 2
+ReflowComments: false
+SortIncludes: false
+SpacesInContainerLiterals: true
+Cpp11BracedListStyle: false
+AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+AllowShortLambdasOnASingleLine: All
+AlignEscapedNewlines: Left
+---
+Language: JavaScript
+BasedOnStyle: Google
+ColumnLimit: 160
+IndentWidth: 2
+ReflowComments: false
+SortIncludes: false
+JavaScriptQuotes: Leave
+JavaScriptWrapImports: false
+SpacesInContainerLiterals: false
+Cpp11BracedListStyle: false
+AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: true
+...

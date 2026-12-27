@@ -1,0 +1,23 @@
+{
+  "name": "blinkreel",
+  "version": "0.1.0",
+  "description": "Change your video and see it again one second later: Canvas 2D code to MP4 without a browser, drawn and coded on the graphics card",
+  "type": "module",
+  "bin": { "blinkreel": "bin/blinkreel.mjs" },
+  "files": ["bin", "src", "native", "examples/hello.js", "examples/wide.js", "examples/menu", "examples/fonts", "docs/PACKET.md", "docs/WRITING.md", "AGENTS.md", "README.md", "LICENSE"],
+  "engines": { "node": ">=22.12" },
+  "os": ["win32"],
+  "cpu": ["x64"],
+  "scripts": {
+    "build": "node native/build.mjs blink.node",
+    "kernels": "node native/kernels.mjs",
+    "hello": "node bin/blinkreel.mjs examples/hello.js hello.mp4",
+    "menu": "node bin/blinkreel.mjs examples/menu/menu.js menu.mp4",
+    "film": "node bin/blinkreel.mjs examples/film/film.js film.mp4 --qp 15"
+  },
+  "keywords": ["mp4", "video", "render", "canvas", "animation", "video-as-code", "ai-video", "gpu", "cuda", "h264", "nvidia", "motion-graphics"],
+  "repository": { "type": "git", "url": "git+https://github.com/heyzyder/blinkreel.git" },
+  "homepage": "https://github.com/heyzyder/blinkreel#readme",
+  "bugs": "https://github.com/heyzyder/blinkreel/issues",
+  "license": "Apache-2.0"
+}
