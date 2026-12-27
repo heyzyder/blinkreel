@@ -47,7 +47,7 @@ Paths, `Path2D` (also from the text of an SVG path, `new Path2D("M4 4h16v16H4z")
 
 ## What cannot
 
-Conic gradients, `getImageData`, `isPointInPath`, `letterSpacing`, `fillText` with a largest width, other filters, WebGL, and the DOM: there is no page, no CSS, no `document`. If a frame needs something of this kind, nothing is written and the message says which frame and what.
+Conic gradients, `getImageData`, `isPointInPath`, `letterSpacing` in other units than px, `fillText` with a largest width, other filters, WebGL, and the DOM: there is no page, no CSS, no `document`. If a frame needs something of this kind, nothing is written and the message says which frame and what.
 
 ## Sizes
 

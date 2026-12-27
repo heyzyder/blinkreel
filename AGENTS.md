@@ -64,7 +64,7 @@ Leave out `images`, `audio` and `cuts` if there are none. Paths are relative to 
 
 **Sizes** that work at once: 1920x1080, 1080x1920, 1080x1080, 1080x1350, 1280x720, 720x1280. Write the layout from `width` and `height`, and the other sizes are a second small file that exports the same film with other numbers (`examples/menu/tall.js`).
 
-**What can and cannot be drawn** is in [docs/WRITING.md](docs/WRITING.md). In short: paths, icons from SVG path text (`new Path2D("M4 4h16v16H4z")`), text, gradients, patterns, shadows, blur, clips, all blend modes and canvases inside canvases work. Conic gradients, `getImageData`, `isPointInPath`, `letterSpacing`, WebGL and everything of a page (`document`, CSS) don't. The message says which frame and what, and nothing is written; draw that part another way, for example single letters at measured distances instead of `letterSpacing`.
+**What can and cannot be drawn** is in [docs/WRITING.md](docs/WRITING.md). In short: paths, icons from SVG path text (`new Path2D("M4 4h16v16H4z")`), text, gradients, patterns, shadows, blur, clips, `letterSpacing` in px, all blend modes and canvases inside canvases work. Conic gradients, `getImageData`, `isPointInPath`, WebGL and everything of a page (`document`, CSS) don't. The message says which frame and what, and nothing is written; draw that part another way, for example a conic gradient as many thin wedges.
 
 ## Sound
 
