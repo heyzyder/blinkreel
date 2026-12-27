@@ -14,7 +14,7 @@ For people who make videos with code, or let an AI write them.
 
 You fix one typo. Now the whole video renders again, and you wait.
 
-The usual way to turn animation code into a video is to open it in a browser, set the clock, take a screenshot, and do that again for every frame. One minute at 60 frames per second is 3,600 screenshots. On our PC that takes almost three minutes, for every change: a new colour, another price, the tall version for phones. Ten changes, and half an hour is gone.
+The usual way to turn animation code into a video is to open it in a browser, set the clock, take a screenshot, and do that again for every frame. One minute at 60 frames per second is 3,600 screenshots. On our PC that takes almost three minutes, for every change: a new colour, another price, the tall version for phones. Ten changes, and almost half an hour is gone.
 
 So you look at a few stills instead of the video, or you stop improving it too early.
 
