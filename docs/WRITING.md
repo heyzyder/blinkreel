@@ -43,7 +43,7 @@ Colours are written as in CSS: names, `#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb()`, `
 
 ## What can be drawn
 
-Paths, `Path2D`, arcs, ellipses, rounded rectangles, fills, strokes, dashes, clips, linear and radial gradients, patterns, pictures, text in web fonts, shadows, `blur()`, `contrast()` and `saturate()` filters, all blend modes from `multiply` to `xor`, `globalAlpha`, transforms, and canvases inside canvases (`new OffscreenCanvas(w, h)`).
+Paths, `Path2D` (also from the text of an SVG path, `new Path2D("M4 4h16v16H4z")`, handy for icons), arcs, ellipses, rounded rectangles, fills, strokes, dashes, clips, linear and radial gradients, patterns, pictures, text in web fonts, shadows, `blur()`, `contrast()` and `saturate()` filters, all blend modes from `multiply` to `xor`, `globalAlpha`, transforms, and canvases inside canvases (`new OffscreenCanvas(w, h)`).
 
 ## What cannot
 

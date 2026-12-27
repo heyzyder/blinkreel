@@ -288,12 +288,92 @@ class Shape {
     this.arc(C1[0], C1[1], r, a0, a1, sg > 0);
   }
 }
+// the path language of SVG ("M10 10h80v80z"); like a browser it stops at the first thing it does not understand and keeps what came before
+const SVG = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7 };
+function svg(d, p) {
+  const letter = /[\s,]*([a-z])/iy, number = /[\s,]*([-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?)/iy, flag = /[\s,]*([01])/y;
+  let i = 0, c = "", was = "", x = 0, y = 0, sx = 0, sy = 0, hx = 0, hy = 0;  // where we are, where this piece began, the last handle
+  const read = (r) => {
+    r.lastIndex = i;
+    const m = r.exec(d);
+    if (m) i = r.lastIndex;
+    return m?.[1];
+  };
+  for (;;) {
+    const l = read(letter);
+    if (l)
+      c = l;
+    else if (c === "M" || c === "m")
+      c = c === "M" ? "L" : "l";  // more numbers after a move are lines
+    const k = c.toUpperCase(), n = SVG[k], v = [];
+    if (k === "Z" && l && was) {
+      p.closePath();
+      x = sx;
+      y = sy;
+      was = k;
+      continue;
+    }
+    if (!n || !was && k !== "M") return;
+    for (let j = 0; j < n; j++) {
+      const w = read(k === "A" && (j === 3 || j === 4) ? flag : number);
+      if (w === undefined) return;
+      v.push(+w);
+    }
+    if (c !== k) {
+      if (k === "H")
+        v[0] += x;
+      else if (k === "V")
+        v[0] += y;
+      else
+        for (let j = k === "A" ? 5 : 0; j < n; j += 2) {
+          v[j] += x;
+          v[j + 1] += y;
+        }
+    }
+    if (was === "Z" && k !== "M") p.moveTo(x, y);
+    const smooth = k === "S" && "CS".includes(was) || k === "T" && "QT".includes(was), rx = smooth ? 2 * x - hx : x, ry = smooth ? 2 * y - hy : y;
+    const ex = k === "H" ? v[0] : k === "V" ? x : v[n - 2], ey = k === "H" ? y : v[n - 1];
+    if (k === "M") {
+      p.moveTo(ex, ey);
+      sx = ex;
+      sy = ey;
+    } else if (k === "C")
+      p.bezierCurveTo(...v);
+    else if (k === "S")
+      p.bezierCurveTo(rx, ry, ...v);
+    else if (k === "Q")
+      p.quadraticCurveTo(...v);
+    else if (k === "T")
+      p.quadraticCurveTo(rx, ry, ex, ey);
+    else if (k === "A" && v[0] && v[1])
+      bow(p, x, y, ...v);
+    else
+      p.lineTo(ex, ey);
+    [hx, hy] = k === "C" ? [v[2], v[3]] : k === "S" || k === "Q" ? [v[0], v[1]] : k === "T" ? [rx, ry] : [ex, ey];
+    x = ex;
+    y = ey;
+    was = k;
+  }
+}
+// an SVG arc from (x, y) to (X, Y) as a piece of an ellipse around its centre
+function bow(p, x, y, a, b, turn, large, sweep, X, Y) {
+  if (x === X && y === Y) return;
+  a = Math.abs(a);
+  b = Math.abs(b);
+  const f = turn * Math.PI / 180, c = Math.cos(f), s = Math.sin(f), dx = (x - X) / 2, dy = (y - Y) / 2, u = c * dx + s * dy, w = c * dy - s * dx, big = Math.sqrt((u / a) ** 2 + (w / b) ** 2);
+  if (big > 1) {
+    a *= big;
+    b *= big;
+  }
+  const q = (a * w) ** 2 + (b * u) ** 2, k = Math.sqrt(Math.max(0, ((a * b) ** 2 - q) / q)) * (large === sweep ? -1 : 1), m = k * a * w / b, o = -k * b * u / a;
+  p.ellipse(c * m - s * o + (x + X) / 2, s * m + c * o + (y + Y) / 2, a, b, f, Math.atan2((w - o) / b, (u - m) / a), Math.atan2((-w - o) / b, (-u - m) / a), !sweep);
+}
 class Path2 extends Shape {
   constructor(o) {
     super();
     this.v = o instanceof Path2 ? o.v.slice() : [];
-    if (typeof o === "string") no("Path2D from a text");
     this.q = null;
+    if (typeof o === "string") svg(o, this);
   }
   last() { return this.q; }
   moveTo(x, y) {
