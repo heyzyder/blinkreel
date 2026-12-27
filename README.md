@@ -61,6 +61,8 @@ node bin/blinkreel.mjs examples/menu/menu.js menu.mp4
 
 That is the café video from the picture above. Open `examples/menu/menu.js`, change `SUMMER` or a price in the first lines, and run the last command again. `examples/menu/tall.js` is the same video for phones.
 
+To render a film of your own without cloning: `npx github:heyzyder/blinkreel film.js film.mp4`. It works the same, but npx itself needs a few seconds each time.
+
 A film is one file:
 
 ```js
